@@ -6,6 +6,10 @@
 
 A brutally honest one-line "Restart Required to Install Updates" popup: it tells you plainly that restarting now wipes your 40 unsaved tabs, the report due in an hour, and the brilliant idea you never wrote down — then asks if you want to restart anyway.
 
+## Why this line works
+
+Most update prompts hide the cost of restarting behind a polite "Restart now?" The honest version names exactly what you lose — the tabs, the deadline, the idea — so the choice is real instead of reflexive. One line is all it takes: no buttons, no fine print, no false urgency.
+
 ## Run it
 
 ```sh
@@ -13,6 +17,18 @@ python3 main.py
 ```
 
 This writes the popup line to `/output/entry.txt` (one line, 151 characters).
+
+## Testing
+
+Verify the entry locally before submitting:
+
+```sh
+python3 main.py
+cat /output/entry.txt
+wc -c /output/entry.txt   # expect 151
+```
+
+The file must contain exactly one line with no trailing newline, and `wc -c` must report 151 bytes — the same 151-character line the entry is judged on.
 
 ---
 
